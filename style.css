@@ -1,0 +1,60 @@
+/* Conteneur des miniatures */
+.thumbs {
+    display: flex;
+    gap: 15px;
+}
+
+/* Miniatures */
+.thumbs img {
+    width: 100px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform 0.5s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+/* Effet d'illumination + zoom quand on survole */
+.thumbs img:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25),
+                0 0 15px rgba(255, 200, 0, 0.6);
+    opacity: 0.95;
+}
+
+/* Zone d'affichage principale */
+#mainDisplay {
+    margin-top: 20px;
+    width: 400px;
+    height: 300px;
+    border: 1px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff, #f3f3f3);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Effet fade-in de l'image affichée */
+#mainDisplay img {
+    max-width: 100%;
+    max-height: 100%;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Animation pour l’apparition douce */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Style du texte quand il apparaît */
+#mainDisplay span {
+    font-size: 18px;
+    color: #777;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    width: 500px;
+    height: 450px;
+}

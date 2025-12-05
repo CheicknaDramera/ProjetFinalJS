@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Galerie interactive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="mainDisplay">
+    <span>Placez la souris sur une image ci-dessous</span>
+  </div>
+
+  <div class="thumbs">
+    <img src="cheick.jpeg" alt="Image 1" class="thumb" tabindex="0">
+    <img src="selim.jpeg" alt="Image 2" class="thumb" tabindex="0">
+    <img src="diawando.jpeg" alt="Image 3" class="thumb" tabindex="0">
+    <img src="hamala.jpg" alt="Image 4" class="thumb" tabindex="0">
+    <img src="djok.jpeg" alt="Image 5" class="thumb" tabindex="0">
+    <img src="boss.jpeg" alt="Image 6" class="thumb" tabindex="0">
+    <!-- ajoute autant de miniatures que tu veux -->
+  </div>
+
+  <script>
+    const thumbs = document.querySelectorAll('.thumb');
+    const main = document.getElementById('mainDisplay');
+
+    thumbs.forEach(img => {
+      img.addEventListener('mouseenter', () => {
+        main.innerHTML = `<img src="${img.src}" alt="">`;
+      });
+      img.addEventListener('mouseleave', () => {
+        main.textContent = "Placez la souris sur une image ci-dessous";
+      });
+    });
+   window.addEventListener('load', initialiserGalerie);
+
+function initialiserGalerie() {
+    console.log("Galerie initialisée (onload).");
+
+    const images = document.querySelectorAll('.thumb');
+    const main = document.getElementById('mainDisplay');
+
+    for (let i = 0; i < images.length; i++) {
+        
+        // --- Rendre les images focusables au clavier ---
+        images[i].setAttribute("tabindex", "0");
+        console.log("tabindex ajouté à :", images[i].src);
+
+        // ==============================
+        //  ÉVÉNEMENTS SOURIS
+        // ==============================
+        images[i].addEventListener('mouseover', () => {
+            main.innerHTML = `<img src="${images[i].src}" alt="">`;
+        });
+
+        images[i].addEventListener('mouseleave', () => {
+            main.textContent = "Placez la souris ou appuyez sur Tab ↹";
+        });
+
+        // ==============================
+        //  ÉVÉNEMENTS CLAVIER (TAB)
+        // ==============================
+        images[i].addEventListener('focus', () => {
+            console.log("Focus obtenu :", images[i].src);
+            main.innerHTML = `<img src="${images[i].src}" alt="">`;
+        });
+
+        images[i].addEventListener('blur', () => {
+            console.log("Perte de focus :", images[i].src);
+            main.textContent = "Placez la souris ou appuyez sur Tab ↹";
+        });
+    }
+}
+
+
+  </script>
+
+</body>
+</html>
